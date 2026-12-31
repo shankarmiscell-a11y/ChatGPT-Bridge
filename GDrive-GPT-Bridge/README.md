@@ -58,6 +58,15 @@ The source's `complete` flag must be true only when the source guarantees a comp
 
 Requirements: Python 3.10+, Git, and access to the target repository.
 
+To register the repository marketplace in Codex CLI, run:
+
+```bash
+codex plugin marketplace add shankarmiscell-a11y/ChatGPT-Bridge@Bridge
+codex plugin marketplace list
+```
+
+Then open the Plugins browser in Codex (`/plugins` in CLI), select **ChatGPT Bridge Plugins**, and install **GDrive-GPT-Bridge**. For the Codex desktop app, add the same repository marketplace through its Plugins Directory. Restart Codex after installing if the skill does not appear.
+
 ```bash
 python -m pip install -r requirements.txt
 git clone https://github.com/shankarmiscell-a11y/ChatGPT-Bridge.git
