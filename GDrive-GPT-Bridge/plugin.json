@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gdrive-gpt-bridge",
+  "version": "0.1.0",
+  "description": "Archive an authorised ChatGPT Project conversation inventory as readable PDFs with incremental updates, safe deletion reconciliation, and auditable Git reports.",
+  "repository": "https://github.com/shankarmiscell-a11y/ChatGPT-Bridge",
+  "keywords": [
+    "chatgpt",
+    "project-archive",
+    "pdf",
+    "git",
+    "sync"
+  ]
+}
