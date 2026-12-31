@@ -1,6 +1,13 @@
 {
   "name": "gdrive-gpt-bridge",
-  "version": "0.1.0",
-  "description": "Export an authorised ChatGPT Project conversation inventory to versioned PDFs and synchronise it safely to a Git repository.",
-  "skills": "./skills/"
+  "version": "0.2.0",
+  "description": "Archive authorised ChatGPT Project conversations as searchable, versioned PDFs in a project-specific Git folder.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "GDrive GPT Bridge",
+    "shortDescription": "Archive ChatGPT Project chats as versioned PDFs",
+    "longDescription": "Creates a project-named archive folder, converts authorised conversation inventories into readable PDFs, tracks changes in a manifest, and commits the results to the configured Git branch. It never invents conversation history and requires explicit confirmation before uploading conversation content to a public repository.",
+    "developerName": "Shankar",
+    "category": "Productivity"
+  }
 }
