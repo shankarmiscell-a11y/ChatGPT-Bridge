@@ -4,7 +4,7 @@ A Codex plugin that synchronizes an **authorised, project-scoped conversation in
 
 ## Important source limitation
 
-A normal ChatGPT data export may contain conversations without a reliable Project-membership field. The plugin therefore does **not** guess which conversations belong to a Project. Supply a project-scoped JSON inventory using the schema below, produced from an authorised source. If project membership cannot be established, stop and prepare the inventory rather than exporting unrelated chats.
+A normal ChatGPT data export may contain conversations without a reliable Project-membership field. The plugin therefore does **not** guess which conversations belong to a Project. When invoked in a project conversation, it should include the current conversation if its stable ID and complete message history are available in context, and include sibling conversations only from an authorised project-scoped source. Supply a project-scoped JSON inventory using the schema below. If project membership or conversation history cannot be established, stop and request an authorised inventory rather than exporting unrelated or fabricated chats.
 
 ## Repository target
 
