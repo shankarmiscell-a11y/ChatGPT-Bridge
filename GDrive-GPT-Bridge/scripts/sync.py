@@ -5,7 +5,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path("GDrive-GPT-Bridge")
-MANIFEST = ROOT / "manifest.json"
 
 def now_utc():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
@@ -112,8 +111,9 @@ def main():
     if not pid: raise RuntimeError("Input requires project.id.")
     if not isinstance(data.get("conversations"), list): raise RuntimeError("Input requires conversations array.")
     complete = source.get("complete") is True
+    project_root = ROOT / slug(project.get("title") or pid)
+    manifest_path = repo / project_root / "manifest.json"
     previous_manifest = {"project": {}, "conversations": {}}
-    manifest_path = repo / MANIFEST
     if manifest_path.exists():
         previous_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         old_pid = str((previous_manifest.get("project") or {}).get("id") or "")
@@ -128,7 +128,7 @@ def main():
     plan = []
     for cid, (conv, digest) in current.items():
         prior = previous.get(cid) or {}
-        rel = str(ROOT / "chats" / (slug(conv["title"]) + "--" + slug(cid) + ".pdf"))
+        rel = str(project_root / "chats" / (slug(conv["title"]) + "--" + slug(cid) + ".pdf"))
         old_path, old_hash = prior.get("pdf_path"), prior.get("content_hash")
         status = "NEW" if not prior else ("UPDATED" if old_hash != digest else ("RENAMED" if old_path != rel else "UNCHANGED"))
         counts[status] += 1
@@ -137,6 +137,7 @@ def main():
     delete_ok = complete and args.confirm_deletions
     if delete_ok: counts["DELETED"] = len(missing)
     print("Project:", project.get("title", pid), "[" + pid + "]")
+    print("Project archive folder:", str(project_root) + "/")
     print("Inventory:", "complete" if complete else "partial/unknown")
     print("Counts:", ", ".join(k + "=" + str(v) for k,v in counts.items()))
     for status, conv, digest, rel, old_hash, old_path in plan:
@@ -166,7 +167,7 @@ def main():
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    report_path = repo / ROOT / "reports" / ("sync-report-" + stamp + ".md")
+    report_path = repo / project_root / "reports" / ("sync-report-" + stamp + ".md")
     report_path.parent.mkdir(parents=True, exist_ok=True)
     lines = ["# GDrive-GPT-Bridge sync report", "", "- Project: " + str(project.get("title", pid)) + " (" + pid + ")",
         "- Source: " + str(source.get("type", "unspecified")), "- Inventory completeness: " + str(complete),
@@ -185,7 +186,7 @@ def main():
         "- Attachments are not embedded unless their content is present in the input inventory.",
         "- The complete flag is trusted only as an assertion from the authorised source.", ""]
     report_path.write_text("\n".join(lines), encoding="utf-8")
-    git(repo, "add", str(ROOT))
+    git(repo, "add", str(project_root))
     if git(repo, "diff", "--cached", "--name-only"):
         git(repo, "commit", "-m", "Sync ChatGPT Project archive: " + str(project.get("title", pid)))
         print("Commit:", git(repo, "rev-parse", "HEAD"))
