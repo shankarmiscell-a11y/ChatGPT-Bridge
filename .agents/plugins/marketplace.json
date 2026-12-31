@@ -1,0 +1,20 @@
+{
+  "name": "chatgpt-bridge-local",
+  "interface": {
+    "displayName": "ChatGPT Bridge Plugins"
+  },
+  "plugins": [
+    {
+      "name": "gdrive-gpt-bridge",
+      "source": {
+        "source": "local",
+        "path": "./GDrive-GPT-Bridge"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
