@@ -1,14 +1,31 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "gdrive-gpt-bridge",
-  "version": "0.1.0",
-  "description": "Archive an authorised ChatGPT Project conversation inventory as readable PDFs with incremental updates, safe deletion reconciliation, and auditable Git reports.",
+  "version": "0.2.0",
+  "description": "Archive authorised ChatGPT Project conversations as searchable, versioned PDFs in a project-specific Git folder.",
+  "author": {
+    "name": "Shankar"
+  },
   "repository": "https://github.com/shankarmiscell-a11y/ChatGPT-Bridge",
+  "license": "MIT",
   "keywords": [
     "chatgpt",
+    "codex",
     "project-archive",
+    "conversation-export",
     "pdf",
     "git",
-    "sync"
-  ]
+    "incremental-sync"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "GDrive GPT Bridge",
+        "shortDescription": "Archive ChatGPT Project chats as versioned PDFs",
+        "longDescription": "Creates a project-named archive folder, converts authorised conversation inventories into readable PDFs, tracks changes in a manifest, and commits the results to the configured Git branch. It never invents conversation history and requires explicit confirmation before uploading conversation content to a public repository.",
+        "developerName": "Shankar",
+        "category": "Productivity"
+      }
+    }
+  }
 }
